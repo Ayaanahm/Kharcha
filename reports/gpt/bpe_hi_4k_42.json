@@ -1,0 +1,53 @@
+{
+ "tokenizer": "bpe_hi_4k",
+ "name": "Ours, Hindi BPE 4k",
+ "vocab_size": 4000,
+ "seed": 42,
+ "steps": 1500,
+ "batch": 16,
+ "block": 256,
+ "params_total": 4249088,
+ "params_non_embedding": 3159552,
+ "bytes_per_token": 8.796559284994762,
+ "chars_per_context": 880.2780701366471,
+ "test_bits_per_byte": 0.708800282084026,
+ "curve": [
+  {
+   "step": 250,
+   "train_loss": 5.0599,
+   "val_bpb": 0.8176,
+   "seconds": 886
+  },
+  {
+   "step": 500,
+   "train_loss": 4.8135,
+   "val_bpb": 0.7567,
+   "seconds": 1669
+  },
+  {
+   "step": 750,
+   "train_loss": 4.6023,
+   "val_bpb": 0.7249,
+   "seconds": 2421
+  },
+  {
+   "step": 1000,
+   "train_loss": 4.4706,
+   "val_bpb": 0.7023,
+   "seconds": 2969
+  },
+  {
+   "step": 1250,
+   "train_loss": 4.3617,
+   "val_bpb": 0.6906,
+   "seconds": 3777
+  },
+  {
+   "step": 1500,
+   "train_loss": 4.4123,
+   "val_bpb": 0.684,
+   "seconds": 4208
+  }
+ ],
+ "seconds": 4218
+}

@@ -1,0 +1,53 @@
+{
+ "tokenizer": "bpe_hi_16k",
+ "name": "Ours, Hindi BPE 16k",
+ "vocab_size": 16000,
+ "seed": 42,
+ "steps": 1500,
+ "batch": 16,
+ "block": 256,
+ "params_total": 7321088,
+ "params_non_embedding": 3159552,
+ "bytes_per_token": 10.654945559034738,
+ "chars_per_context": 1051.5717794976094,
+ "test_bits_per_byte": 0.6491700466568433,
+ "curve": [
+  {
+   "step": 250,
+   "train_loss": 5.605,
+   "val_bpb": 0.7361,
+   "seconds": 1340
+  },
+  {
+   "step": 500,
+   "train_loss": 5.11,
+   "val_bpb": 0.6917,
+   "seconds": 2577
+  },
+  {
+   "step": 750,
+   "train_loss": 5.2213,
+   "val_bpb": 0.6594,
+   "seconds": 3655
+  },
+  {
+   "step": 1000,
+   "train_loss": 5.0081,
+   "val_bpb": 0.6402,
+   "seconds": 4428
+  },
+  {
+   "step": 1250,
+   "train_loss": 4.6734,
+   "val_bpb": 0.628,
+   "seconds": 5163
+  },
+  {
+   "step": 1500,
+   "train_loss": 4.6833,
+   "val_bpb": 0.6221,
+   "seconds": 5852
+  }
+ ],
+ "seconds": 5865
+}

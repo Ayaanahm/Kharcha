@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kharcha · what Hindi pays in tokens</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="mark">ख</span>
+    <div>
+      <h1>Kharcha</h1>
+      <p>what Hindi pays in tokens, and what that costs a small GPT</p>
+    </div>
+  </div>
+  <nav><a href="#meter">Meter</a><a href="#tax">Token tax</a><a href="#split">Split rule</a><a href="#gpt">Mini-GPT</a></nav>
+</header>
+
+<main>
+  <section id="meter" class="meter">
+    <div class="panel input-panel">
+      <div class="panel-head"><h2>Paste any text</h2><span id="stats" class="stats"></span></div>
+      <textarea id="text" spellcheck="false"></textarea>
+      <div class="samples" id="samples"></div>
+      <div class="pieces-head">
+        <h3>How <span id="piece-name">it</span> cuts it</h3>
+        <div class="seg" id="tok-tabs"></div>
+      </div>
+      <div id="pieces" class="pieces" lang="hi"></div>
+    </div>
+    <aside class="panel receipt" id="receipt">
+      <div class="receipt-head">
+        <span>TOKEN BILL</span><span id="receipt-chars"></span>
+      </div>
+      <div id="bill"></div>
+      <div class="receipt-foot">Fewer tokens: cheaper API calls, more text in the same context window.</div>
+    </aside>
+  </section>
+
+  <section id="tax" class="panel">
+    <div class="panel-head">
+      <h2>The token tax across 12 Indian languages</h2>
+      <span class="note">Same 2,009 sentences in every language (FLORES-200). Cell = tokens needed, as a multiple of English.</span>
+    </div>
+    <div class="heat-wrap"><table id="heat" class="heat"></table></div>
+    <p class="caption" id="tax-caption"></p>
+  </section>
+
+  <section id="split" class="panel split">
+    <div class="panel-head">
+      <h2>One regular expression, three times the tokens</h2>
+      <span class="note">Both tokenizers were trained on the same Hindi news with the same settings. Only the rule that cuts text into words before BPE differs.</span>
+    </div>
+    <div class="split-grid">
+      <div class="split-card bad">
+        <div class="split-title">GPT-2's rule: letters only <code>\p{L}+</code></div>
+        <div class="split-pieces" id="split-bad" lang="hi"></div>
+        <div class="split-count" id="split-bad-n"></div>
+      </div>
+      <div class="split-card good">
+        <div class="split-title">Script-aware rule: letters and marks <code>[\p{L}\p{M}]+</code></div>
+        <div class="split-pieces" id="split-good" lang="hi"></div>
+        <div class="split-count" id="split-good-n"></div>
+      </div>
+    </div>
+    <p class="caption">Hindi vowel signs (ा ि ी ु े ो) and the virama (्) are combining marks, not letters, so GPT-2's rule cuts a word at each one and BPE can never join it back.</p>
+  </section>
+
+  <section id="gpt" class="panel">
+    <div class="panel-head">
+      <h2>Same small GPT, different tokenizers</h2>
+      <span class="note" id="gpt-note"></span>
+    </div>
+    <div class="gpt-grid">
+      <div class="chart-card"><h3>Held-out Hindi news, bits per byte <em>lower is better</em></h3><div id="chart-bpb"></div></div>
+      <div class="chart-card"><h3>Characters that fit in a 256-token context <em>higher is better</em></h3><div id="chart-ctx"></div></div>
+    </div>
+    <div class="gen">
+      <div class="gen-row">
+        <input id="prompt" lang="hi" value="भारत में">
+        <select id="gen-tok"></select>
+        <button id="gen-go">Continue the text</button>
+      </div>
+      <div id="gen-out" class="gen-out" lang="hi"></div>
+    </div>
+  </section>
+</main>
+<footer>
+  Data: BBC Hindi news articles collected by Aadi Srivastava; FLORES-200 (CC BY-SA 4.0). Published token counts: Petrov et al., "Language Model Tokenizers Introduce Unfairness Between Languages", NeurIPS 2023.
+  Mistral tokenizers from the Apache-2.0 mistral-common package. Fonts: Noto Sans Devanagari, IBM Plex (SIL OFL). Code MIT.
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

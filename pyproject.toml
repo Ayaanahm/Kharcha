@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kharcha"
+version = "0.1.0"
+description = "The Hindi token tax: what tokenizers charge Indian languages, and what a better one buys a small GPT"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Ayaan Ahmed Qureshi" }]
+dependencies = ["numpy>=1.24", "tokenizers>=0.15", "sentencepiece>=0.2", "mistral-common>=1.4"]
+
+[project.optional-dependencies]
+gpt = ["torch>=2.1"]
+dev = ["pytest>=7", "ruff>=0.5", "torch>=2.1"]
+
+[project.scripts]
+kharcha = "kharcha.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+kharcha = ["web/*", "web/fonts/*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/*.py" = ["E402"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

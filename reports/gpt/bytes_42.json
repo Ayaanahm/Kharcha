@@ -1,0 +1,53 @@
+{
+ "tokenizer": "bytes",
+ "name": "UTF-8 bytes",
+ "vocab_size": 256,
+ "seed": 42,
+ "steps": 1500,
+ "batch": 16,
+ "block": 256,
+ "params_total": 3290624,
+ "params_non_embedding": 3159552,
+ "bytes_per_token": 0.9999999582825023,
+ "chars_per_context": 100.86446374167886,
+ "test_bits_per_byte": 1.2142715244174591,
+ "curve": [
+  {
+   "step": 250,
+   "train_loss": 1.2743,
+   "val_bpb": 1.7992,
+   "seconds": 695
+  },
+  {
+   "step": 500,
+   "train_loss": 1.0734,
+   "val_bpb": 1.4925,
+   "seconds": 1391
+  },
+  {
+   "step": 750,
+   "train_loss": 0.9976,
+   "val_bpb": 1.3766,
+   "seconds": 2003
+  },
+  {
+   "step": 1000,
+   "train_loss": 0.91,
+   "val_bpb": 1.2913,
+   "seconds": 2611
+  },
+  {
+   "step": 1250,
+   "train_loss": 0.9234,
+   "val_bpb": 1.2375,
+   "seconds": 3036
+  },
+  {
+   "step": 1500,
+   "train_loss": 0.872,
+   "val_bpb": 1.2043,
+   "seconds": 3745
+  }
+ ],
+ "seconds": 3833
+}

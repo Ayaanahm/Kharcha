@@ -1,0 +1,53 @@
+{
+ "tokenizer": "bpe_hi_16k_gpt2split",
+ "name": "Ours, Hindi BPE, GPT-2 split rule (8k)",
+ "vocab_size": 8376,
+ "seed": 42,
+ "steps": 1500,
+ "batch": 16,
+ "block": 256,
+ "params_total": 5369344,
+ "params_non_embedding": 3159552,
+ "bytes_per_token": 3.987785815575464,
+ "chars_per_context": 403.54015741646435,
+ "test_bits_per_byte": 0.8700783210610745,
+ "curve": [
+  {
+   "step": 250,
+   "train_loss": 3.4146,
+   "val_bpb": 1.1967,
+   "seconds": 1077
+  },
+  {
+   "step": 500,
+   "train_loss": 2.8923,
+   "val_bpb": 1.0745,
+   "seconds": 2033
+  },
+  {
+   "step": 750,
+   "train_loss": 2.8204,
+   "val_bpb": 0.9727,
+   "seconds": 2821
+  },
+  {
+   "step": 1000,
+   "train_loss": 2.6957,
+   "val_bpb": 0.9003,
+   "seconds": 3761
+  },
+  {
+   "step": 1250,
+   "train_loss": 2.5394,
+   "val_bpb": 0.8598,
+   "seconds": 4309
+  },
+  {
+   "step": 1500,
+   "train_loss": 2.3401,
+   "val_bpb": 0.8412,
+   "seconds": 4886
+  }
+ ],
+ "seconds": 4914
+}
